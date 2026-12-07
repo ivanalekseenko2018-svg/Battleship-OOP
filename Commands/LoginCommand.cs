@@ -1,12 +1,11 @@
 using System;
-
 public class LoginCommand : ICommand
 {
-    private IGameService _gameService;
+    private IPlayerService _playerService;
 
-    public LoginCommand(IGameService gameService)
+    public LoginCommand(IPlayerService playerService)
     {
-        _gameService = gameService;
+        _playerService = playerService;
     }
 
     public string GetInfo()
@@ -32,7 +31,7 @@ public class LoginCommand : ICommand
             return;
         }
 
-        if (_gameService.Login(username, password))
+        if (_playerService.Login(username, password))
         {
             Console.WriteLine($"Successfully logged in as {username}!");
         }

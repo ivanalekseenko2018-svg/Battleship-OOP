@@ -8,25 +8,27 @@ class Program
         DbContext db = new DbContext();
         IGameAccountRepository accountRepo = new GameAccountRepository(db);
         IGameRepository gameRepo = new GameRepository(db);
-        IGameService service = new GameService(accountRepo, gameRepo);
+
+        IGameService gameService = new GameService(gameRepo);
+        IPlayerService playerService = new PlayerService(accountRepo);
 
         List<ICommand> commands = new List<ICommand>
         {
-            new LoginCommand(service),
-            new LogoutCommand(service),
-            new ShowPlayersCommand(service),
-            new AddPlayerCommand(service),
-            new ShowPlayerStatsCommand(service),
-            new PlayGameCommand(service),
-            new ShowAllGamesCommand(service)
+            new LoginCommand(playerService),
+            new LogoutCommand(playerService),
+            new ShowPlayersCommand(playerService),
+            new AddPlayerCommand(playerService),
+            new ShowPlayerStatsCommand(gameService, playerService),
+            new PlayGameCommand(gameService, playerService),
+            new ShowAllGamesCommand(gameService)
         };
 
         while (true)
         {
             Console.WriteLine("\n Battleship Game Menu:");
-            if (service.CurrentUser != null)
+            if (playerService.CurrentUser != null)
             {
-                Console.WriteLine($"Logged in as: {service.CurrentUser.UserName} (Rating: {service.CurrentUser.CurrentRating})");
+                Console.WriteLine($"Logged in as: {playerService.CurrentUser.UserName} (Rating: {playerService.CurrentUser.CurrentRating})");
             }
             else
             {

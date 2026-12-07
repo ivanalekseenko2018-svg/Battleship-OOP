@@ -1,9 +1,9 @@
 public class AddPlayerCommand : ICommand
 {
-    private IGameService _gameService;
-    public AddPlayerCommand(IGameService gameService)
+    private IPlayerService _playerService;
+    public AddPlayerCommand(IPlayerService playerService)
     {
-        _gameService = gameService;
+        _playerService = playerService;
     }
     public string GetInfo()
     {
@@ -13,7 +13,7 @@ public class AddPlayerCommand : ICommand
     {
         Console.WriteLine("Enter player username:");
         string? name = Console.ReadLine();
-        foreach (var account in _gameService.ReadAccounts())
+        foreach (var account in _playerService.ReadAccounts())
         {
             if (account.UserName == name)
             {
@@ -59,7 +59,7 @@ public class AddPlayerCommand : ICommand
                 return;
         }
 
-        _gameService.CreateAccount(newAccount);
+        _playerService.CreateAccount(newAccount);
         Console.WriteLine("Player created successfully!");
     }
 }

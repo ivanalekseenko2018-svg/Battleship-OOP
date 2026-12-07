@@ -2,11 +2,11 @@ using System;
 
 public class LogoutCommand : ICommand
 {
-    private IGameService _gameService;
+    private IPlayerService _playerService;
 
-    public LogoutCommand(IGameService gameService)
+    public LogoutCommand(IPlayerService playerService)
     {
-        _gameService = gameService;
+        _playerService = playerService;
     }
 
     public string GetInfo()
@@ -16,13 +16,13 @@ public class LogoutCommand : ICommand
 
     public void Execute()
     {
-        if (_gameService.CurrentUser == null)
+        if (_playerService.CurrentUser == null)
         {
             Console.WriteLine("You are not logged in.");
             return;
         }
 
-        Console.WriteLine($"Logged out from {_gameService.CurrentUser.UserName}.");
-        _gameService.Logout();
+        Console.WriteLine($"Logged out from {_playerService.CurrentUser.UserName}.");
+        _playerService.Logout();
     }
 }

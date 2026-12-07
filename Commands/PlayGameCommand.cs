@@ -3,9 +3,11 @@ using System;
 public class PlayGameCommand : ICommand
 {
     private IGameService _gameService;
+    private IPlayerService _playerService;
 
-    public PlayGameCommand(IGameService gameService)
+    public PlayGameCommand(IGameService gameService, IPlayerService playerService)
     {
+        _playerService = playerService;
         _gameService = gameService;
     }
 
@@ -142,7 +144,8 @@ public class PlayGameCommand : ICommand
 
     public void Execute()
     {
-        if (_gameService.CurrentUser == null)
+       var currentUser = _playerService.CurrentUser;
+        if (currentUser == null)
         {
             Console.WriteLine("Please login first to play a game!");
             return;
@@ -211,15 +214,15 @@ public class PlayGameCommand : ICommand
 
         if (isPlayerWin)
         {
-            Console.WriteLine($"congratulations, {_gameService.CurrentUser.UserName}! You defeated {bot.Name}!");
+            Console.WriteLine($"congratulations, {currentUser.UserName}! You defeated {bot.Name}!");
         }
         else
         {
             Console.WriteLine($"defeat! {bot.Name} destroyed all your ships.");
         }
 
-        _gameService.PlayBotGame(game, isPlayerWin);
-        Console.WriteLine($"Your new rating: {_gameService.CurrentUser.CurrentRating}");
+        _gameService.PlayBotGame(currentUser, game, isPlayerWin);
+        Console.WriteLine($"Your new rating: {currentUser.CurrentRating}");
     }
 
     

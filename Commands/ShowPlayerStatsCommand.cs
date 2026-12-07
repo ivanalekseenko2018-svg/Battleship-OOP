@@ -1,9 +1,11 @@
 public class ShowPlayerStatsCommand : ICommand
 {
     private IGameService _gameService;
-    public ShowPlayerStatsCommand(IGameService gameService)
+    private IPlayerService _playerService;
+    public ShowPlayerStatsCommand(IGameService gameService, IPlayerService playerService)
     {
         _gameService = gameService;
+        _playerService = playerService;
     }
     public string GetInfo()
     {
@@ -18,7 +20,7 @@ public class ShowPlayerStatsCommand : ICommand
             return;
         }
 
-        var account = _gameService.ReadAccountById(PlayerId);
+        var account = _playerService.ReadAccountById(PlayerId);
         if (account != null)
         {
             Console.WriteLine($"Id: {account.Id}, UserName: {account.UserName}, CurrentRating: {account.CurrentRating}, GameCount: {account.GameCount}");

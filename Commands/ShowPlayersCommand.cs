@@ -1,9 +1,9 @@
 public class ShowPlayersCommand : ICommand
 {
-    private IGameService _gameService;
-    public ShowPlayersCommand(IGameService gameService)
+    private IPlayerService _playerService;
+    public ShowPlayersCommand(IPlayerService playerService)
     {
-        _gameService = gameService;
+        _playerService = playerService;
     }
     public string GetInfo()
     {
@@ -11,7 +11,7 @@ public class ShowPlayersCommand : ICommand
     }
     public void Execute()
     {
-        foreach (var account in _gameService.ReadAccounts())
+        foreach (var account in _playerService.ReadAccounts())
         {
             Console.WriteLine($"Id: {account.Id}, UserName: {account.UserName}, CurrentRating: {account.CurrentRating}, GameCount: {account.GameCount}");
         }
